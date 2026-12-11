@@ -46,6 +46,13 @@ jobs:
       - name: Generate Android project
         run: npx cap add android
 
+      - name: Set compatible minSdkVersion
+        run: |
+          if [ -f android/variables.gradle ]; then
+            sed -i 's/minSdkVersion = [0-9]*/minSdkVersion = 22/' android/variables.gradle
+          fi
+          sed -i 's/minSdkVersion [0-9]*/minSdkVersion 22/g' android/app/build.gradle
+
       - name: Sync web app into Android project
         run: npx cap sync android
 
