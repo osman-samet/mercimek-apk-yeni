@@ -1,0 +1,8 @@
+{
+  "appId": "com.mercimek.reminder",
+  "appName": "Mercimek",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

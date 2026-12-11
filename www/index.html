@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1020"><meta name="description" content="Mercimek akıllı kişisel hatırlatıcın.">
+<title>Mercimek · Akıllı Hatırlatıcı</title><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar"><a class="brand" href="#home" aria-label="Mercimek ana sayfa"><span class="brand-mark">✦</span><span><b>mercimek</b><small>kişisel asistanın</small></span></a><button class="icon-btn" id="notifyBtn" aria-label="Bildirim ayarları" title="Bildirimler">♧</button></header>
+  <main>
+    <section class="page active" id="page-home">
+      <div class="greeting"><div><p class="eyebrow" id="todayLabel">BUGÜN</p><h1 id="greetingTitle">Günün güzel geçsin.</h1><p class="muted">Aklındaki işleri Mercimek'e bırak.</p></div><div class="avatar">M<span>✦</span></div></div>
+      <div class="hero-card"><div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div><div class="hero-content"><span class="hero-tag">✦ MERCİMEK NOTU</span><h2 id="dailyQuote">Küçük adımlar, güzel sonuçlar getirir.</h2><p>Bugün kendin için bir şey yap.</p><button class="hero-action" data-go="chat">Mercimek'le konuş <span>↗</span></button></div><div class="hero-art">✦</div></div>
+      <div class="quick-stats"><article class="mini-stat"><span class="stat-icon blue">◷</span><div><b id="todayCount">0</b><small>Bugün</small></div></article><article class="mini-stat"><span class="stat-icon green">✓</span><div><b id="doneCount">0</b><small>Tamamlandı</small></div></article><article class="mini-stat"><span class="stat-icon violet">▦</span><div><b id="upcomingCount">0</b><small>Yaklaşan</small></div></article></div>
+      <div class="section-heading"><div><p class="eyebrow">PLANIN</p><h2>Yaklaşan hatırlatmalar</h2></div><button class="text-btn" data-go="calendar">Tümünü gör ↗</button></div>
+      <div id="homeReminders" class="reminder-list"></div>
+      <button class="fab" id="addFab" aria-label="Hatırlatma ekle">＋</button>
+    </section>
+
+    <section class="page" id="page-calendar">
+      <div class="page-heading"><p class="eyebrow">PROGRAMIN</p><h1>Takvim</h1><p class="muted">Planlarını tek bir yerde gör.</p></div>
+      <div class="calendar-card"><div class="calendar-head"><button class="icon-btn" id="prevMonth">‹</button><h2 id="monthTitle"></h2><button class="icon-btn" id="nextMonth">›</button></div><div class="weekdays"><span>Pzt</span><span>Sal</span><span>Çar</span><span>Per</span><span>Cum</span><span>Cmt</span><span>Paz</span></div><div class="calendar-grid" id="calendarGrid"></div></div>
+      <div class="section-heading"><div><p class="eyebrow" id="selectedDateLabel">SEÇİLİ GÜN</p><h2 id="selectedDateTitle">Bugünün planı</h2></div><button class="text-btn" id="addForDate">＋ Ekle</button></div><div id="dayReminders" class="reminder-list"></div>
+    </section>
+
+    <section class="page" id="page-chat">
+      <div class="page-heading"><p class="eyebrow">YANINDA</p><h1>Mercimek ile sohbet</h1><p class="muted">Planlarını konuş, küçük bir motivasyon al.</p></div>
+      <div class="chat-panel"><div class="chat-intro"><div class="chat-avatar">M<span>✦</span></div><div><b>Mercimek</b><small><i></i> Asistanın burada</small></div></div><div class="chat-messages" id="chatMessages"><div class="message assistant">Selam! ✨ Bugün neler yapmayı planlıyorsun? İstersen birlikte düzenleyelim.</div></div><div class="suggestions"><button data-chat="Bugün ne yapmalıyım?">Bugün ne yapmalıyım?</button><button data-chat="Bana motivasyon ver">Motivasyon ver</button><button data-chat="Yaklaşan işlerim neler?">Yaklaşan işlerim</button></div><form class="chat-input" id="chatForm"><input id="chatText" placeholder="Mercimek'e bir şey yaz..." autocomplete="off" maxlength="240"><button aria-label="Mesaj gönder">➤</button></form></div>
+    </section>
+
+    <section class="page" id="page-stats">
+      <div class="page-heading"><p class="eyebrow">İLERLEMEN</p><h1>İstatistikler</h1><p class="muted">Attığın küçük adımları gör.</p></div>
+      <div class="stats-highlight"><span class="eyebrow">GENEL TAMAMLAMA</span><div class="progress-row"><strong id="completionRate">0%</strong><span id="completionCaption">Harika bir başlangıç!</span></div><div class="progress-track"><span id="completionBar"></span></div></div>
+      <div class="stats-grid"><article><span class="stat-icon blue">▦</span><b id="totalStat">0</b><small>Toplam hatırlatma</small></article><article><span class="stat-icon green">✓</span><b id="completedStat">0</b><small>Tamamlanan</small></article><article><span class="stat-icon violet">◷</span><b id="pendingStat">0</b><small>Bekleyen</small></article><article><span class="stat-icon amber">✦</span><b id="streakStat">0</b><small>Aktif gün</small></article></div>
+      <div class="card"><div class="section-heading"><div><p class="eyebrow">SON 7 GÜN</p><h2>Haftalık görünüm</h2></div></div><div class="week-chart" id="weekChart"></div></div>
+      <div class="card"><div class="section-heading"><div><p class="eyebrow">KÜÇÜK BİR HATIRLATMA</p><h2>İstikrar önemlidir</h2></div></div><p class="muted body-copy">Her şeyi bir anda bitirmek zorunda değilsin. Bir işi tamamlamak bile ilerlemedir. 🌱</p></div>
+    </section>
+
+    <section class="page" id="page-settings">
+      <div class="page-heading"><p class="eyebrow">KİŞİSELLEŞTİR</p><h1>Ayarlar</h1><p class="muted">Mercimek'i kendine göre düzenle.</p></div>
+      <div class="card settings-card"><div class="setting-row"><div><b>Bildirimler</b><small>Hatırlatma bildirimlerine izin ver</small></div><button class="small-btn" id="permissionBtn">İzin ver</button></div><div class="setting-row"><div><b>Bildirim sesi</b><small>Hatırlatma geldiğinde ses çal</small></div><label class="switch"><input type="checkbox" id="soundToggle" checked><span></span></label></div><div class="setting-row"><div><b>Ses türü</b><small>Bildirim tonunu seç</small></div><select id="soundType"><option value="soft">Yumuşak</option><option value="bright">Neşeli</option><option value="bell">Zil</option></select></div><div class="setting-row"><div><b>Mesajlar</b><small>Mercimek'in küçük mesajları</small></div><label class="switch"><input type="checkbox" id="chatToggle" checked><span></span></label></div></div>
+      <div class="card"><div class="section-heading"><div><p class="eyebrow">VERİLERİN</p><h2>Yedekleme</h2></div></div><p class="muted body-copy">Hatırlatmalarını JSON dosyası olarak indir veya daha önce aldığın yedeği geri yükle.</p><div class="button-row"><button class="secondary-btn" id="exportBtn">↓ Yedek indir</button><label class="secondary-btn file-btn">↑ Yedek yükle<input type="file" id="importFile" accept="application/json" hidden></label></div></div>
+      <div class="card about-card"><div class="brand-mark">✦</div><b>Mercimek</b><small>Akıllı kişisel hatırlatıcı · Sürüm 2.0</small><p class="muted">Verilerin bu cihazın tarayıcısında saklanır.</p></div>
+    </section>
+  </main>
+  <nav class="bottom-nav"><button class="nav-item active" data-tab="home"><span>⌂</span><small>Ana sayfa</small></button><button class="nav-item" data-tab="calendar"><span>▦</span><small>Takvim</small></button><button class="nav-item" data-tab="chat"><span class="nav-chat">✦</span><small>Sohbet</small></button><button class="nav-item" data-tab="stats"><span>▥</span><small>İstatistik</small></button><button class="nav-item" data-tab="settings"><span>⚙</span><small>Ayarlar</small></button></nav>
+</div>
+
+<dialog id="reminderDialog"><form method="dialog" id="reminderForm" class="modal-card"><div class="modal-head"><div><p class="eyebrow">PLANINA EKLE</p><h2 id="modalTitle">Yeni hatırlatma</h2></div><button class="icon-btn" value="cancel" aria-label="Kapat">×</button></div><label>Hatırlatma başlığı<input id="remTitle" required maxlength="100" placeholder="Örn. Matematik çalış"></label><label>Açıklama <span class="optional">(isteğe bağlı)</span><textarea id="remNote" maxlength="240" rows="2" placeholder="Küçük bir not ekle..."></textarea></label><div class="form-grid"><label>Tarih<input type="date" id="remDate" required></label><label>Saat<input type="time" id="remTime" required></label></div><label>Kategori<select id="remCategory"><option value="Kişisel">Kişisel</option><option value="Okul">Okul</option><option value="Sağlık">Sağlık</option><option value="Diğer">Diğer</option></select></label><label>Tekrar<select id="remRepeat"><option value="none">Tekrar yok</option><option value="daily">Her gün</option><option value="weekly">Her hafta</option><option value="monthly">Her ay</option></select></label><div class="modal-actions"><button type="button" class="secondary-btn" id="deleteReminder" hidden>Sil</button><button class="primary-btn" id="saveReminder" value="default">Kaydet</button></div></form></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
